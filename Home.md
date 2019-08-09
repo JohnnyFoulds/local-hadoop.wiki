@@ -2,6 +2,7 @@
 In my development lab I do not have vCenter, but a clone of the base CentOS VM can still be created by following the steps in [VMware PowerCLI](https://www.vmwareblog.org/clone-vms-vmware-vcenter-unavailable/) reference article.
 
 ## Web References
+- Creating A Simple Hadoop Cluster With VirtualBox - http://javet.org/?p=73
 - How to clone VMs if VMware vCenter is unavailable - https://www.vmwareblog.org/clone-vms-vmware-vcenter-unavailable/
 - How to Clone VMs Without vCenter - https://www.altaro.com/vmware/how-to-clone-vms-vcenter/
 - How to Deploy Virtual Machines in vSphere Using PowerCLI - https://www.businessnewsdaily.com/11038-use-powercli-vsphere-deployment.html
