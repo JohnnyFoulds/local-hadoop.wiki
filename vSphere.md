@@ -56,3 +56,6 @@ The new datastore can be added in VMWare ESXi with `Storage > Datastores > New d
 ## Video References
 - What is VMware vSphere ESXi and vCenter? - https://www.youtube.com/watch?v=-Hltydu9PXk
 - Installing VMware vSphere ESXi 6.5 - https://www.youtube.com/watch?v=upci95_IQYM
+
+## Web Refrences
+- Plug-in the external USB drive to ESX Server directly to backup or copy - https://www.vladan.fr/plug-in-the-external-usb-drive-to-esx-server-directly-to-backup-or-copy/
