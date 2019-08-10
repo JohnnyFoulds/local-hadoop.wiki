@@ -78,12 +78,13 @@ function Create-VM([string]$vmName, [string]$datastore) {
 ```
 
 ## Installing VMWare vCenter
-It is quite limiting to use PowerCLI without vCenter, so to simplify the scripts used in this project the VMware vCenter Server Appliance was download and deployed with the help of the instructions found at https://www.youtube.com/watch?v=gdwZb17H0t8.
+It is quite limiting to use PowerCLI without vCenter, so to simplify the scripts used in this project the VMware vCenter Server Appliance was download and deployed with the help of the instructions found in the _Video References_ section.
 
-## Video Reference
+## Video References
 - How to install and configure VMware vCenter Server Appliance 6.7 - https://www.youtube.com/watch?v=U-rilkWMkO4
 - Deploy and Configure a vCenter Server Appliance - https://www.youtube.com/watch?v=5pow0QMX1GI
 - How to install and configure VMware vCenter 6.5 Appliance - https://www.youtube.com/watch?v=gdwZb17H0t8
+- Installing and Configuring VMware vCenter 6.5 (vCSA) - https://www.youtube.com/watch?v=uW6qanEATrc
 
 ## Web References
 - How to clone VMs if VMware vCenter is unavailable - https://www.vmwareblog.org/clone-vms-vmware-vcenter-unavailable/
