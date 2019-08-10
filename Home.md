@@ -1,3 +1,8 @@
+## Index
+- [[PowerCLI]]
+- [[vSphere]]
+- [[vnc]]
+
 ## Cloning VMs
 In my development lab I do not have vCenter, but a clone of the base CentOS VM can still be created by following the steps in [VMware PowerCLI](https://www.vmwareblog.org/clone-vms-vmware-vcenter-unavailable/) reference article.
 
