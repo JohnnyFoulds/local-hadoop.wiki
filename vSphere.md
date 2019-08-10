@@ -63,3 +63,4 @@ The new datastore can be added in VMWare ESXi with `Storage > Datastores > New d
 - How to Access USB Storage in ESXi Shell - https://www.virtuallyghetto.com/2012/03/how-to-access-usb-storage-in-esxi-shell.html
 - How to Set Up and Use Wake-on-LAN - https://www.lifewire.com/wake-on-lan-4149800
 - Docker Optimized for VMware vSphere - https://vmware.github.io/photon/
+- Docker Desktop - https://github.com/rogaha/docker-desktop
