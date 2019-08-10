@@ -1,7 +1,7 @@
 ## Index
-- [[PowerCLI]]
-- [[vSphere]]
-- [[vnc]]
+- [[vSphere]] - This page explains how the VMWare vSphere Hypervisor was installed on the physical hardware that is used to build the cluster in this project.
+- [[PowerCLI]] - PowerCLI allows you to interact with vSphere from the command line and automate common tasks.
+- [[vnc]] - The page shows a convenient way for interacting with Desktop Virtual Machines hosted on vSphere.
 
 ## Cloning VMs
 In my development lab I do not have vCenter, but a clone of the base CentOS VM can still be created by following the steps in [VMware PowerCLI](https://www.vmwareblog.org/clone-vms-vmware-vcenter-unavailable/) reference article.
