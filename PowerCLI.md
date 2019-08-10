@@ -1,5 +1,5 @@
 To install VMWare PowerCLI with PowerShellGet, run the PowerShell terminal as administrator and execute the following command:
-```
+```powershell
 Install-Module -Name VMware.PowerCLI
 ```
 
@@ -16,7 +16,7 @@ Connect-VIServer -Verbose:$true -Server $EsxiHostName -User $EsxiUser -Password 
 ```
 
 If you get a warning that server certificate is invalid (when using a self signed certificate) the flowing command will allow you to accept this state:
-```
-#Set-PowerCLIConfiguration -InvalidCertificateAction Ignore -Confirm:$false
+```powershell
+Set-PowerCLIConfiguration -InvalidCertificateAction Ignore -Confirm:$false
 ```
 
