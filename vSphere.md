@@ -58,7 +58,7 @@ The new datastore can be added in VMWare ESXi with `Storage > Datastores > New d
 - Installing VMware vSphere ESXi 6.5 - https://www.youtube.com/watch?v=upci95_IQYM
 - Photon and Docker- https://www.youtube.com/watch?v=efPIljT3X4o
 
-## Web Refrences
+## Web References
 - Plug-in the external USB drive to ESX Server directly to backup or copy - https://www.vladan.fr/plug-in-the-external-usb-drive-to-esx-server-directly-to-backup-or-copy/
 - How to Access USB Storage in ESXi Shell - https://www.virtuallyghetto.com/2012/03/how-to-access-usb-storage-in-esxi-shell.html
 - How to Set Up and Use Wake-on-LAN - https://www.lifewire.com/wake-on-lan-4149800
