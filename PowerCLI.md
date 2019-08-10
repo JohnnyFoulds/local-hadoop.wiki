@@ -5,6 +5,8 @@ Install-Module -Name VMware.PowerCLI
 
 If NuGet is not installed you will be prompted to do so before the installation continues.
 
+___Please be aware that many of the commands will not work unless you have deployed a VMware vCenter Server Appliance___
+
 ## Test PowerCLI
 You can test if PowerCLI can connect to your vSphere server by executing the following script:
 ```powershell
@@ -40,7 +42,6 @@ function show-vms
 ```
 
 ### Start a Virtual Machine that is Powered Off
-Please note that the `Start-VM` command requires vCenter and will result in an error. It is still useful to illustrate how to determine if a VM is off.
 ```powershell
 function Run-VM([string]$vmName)
 {
@@ -60,7 +61,6 @@ function Run-VM([string]$vmName)
 ```
 
 ### Creating Snapshots
-This is unfortunately another function that will not work without vCenter.
 ```powershell
 function Create-Snapshot([string]$vmName, [string]$name, [string]$description) {
     $vm = Get-VM -Server $server -Name $vmName
@@ -69,10 +69,20 @@ function Create-Snapshot([string]$vmName, [string]$name, [string]$description) {
 }
 ```
 
+### Create a new VM
+```powershell
+function Create-VM([string]$vmName, [string]$datastore) {
+    $datastore = Get-Datastore -server $server -Name $datastore
+    New-VM -Name $vmName -Datastore $datastore -DiskGB 20 -MemoryGB 2    
+}
+```
+
 ## Installing VMWare vCenter
-It is quite limiting to use PowerCLI without vCenter, so to simplify the scripts used in this project the VMware vCenter Server Appliance was download from https://my.vmware.com/web/vmware/details?productId=614&downloadGroup=VC650 and deployed with the help of the instructions found at https://www.youtube.com/watch?v=gdwZb17H0t8.
+It is quite limiting to use PowerCLI without vCenter, so to simplify the scripts used in this project the VMware vCenter Server Appliance was download and deployed with the help of the instructions found at https://www.youtube.com/watch?v=gdwZb17H0t8.
 
 ## Video Reference
+- How to install and configure VMware vCenter Server Appliance 6.7 - https://www.youtube.com/watch?v=U-rilkWMkO4
+- Deploy and Configure a vCenter Server Appliance - https://www.youtube.com/watch?v=5pow0QMX1GI
 - How to install and configure VMware vCenter 6.5 Appliance - https://www.youtube.com/watch?v=gdwZb17H0t8
 
 ## Web References
