@@ -101,7 +101,7 @@ tail -f /tmp/vcsaUiInstaller/installer-[LOG_ID].log
 ### Installation Frustration
 I found the deployment of VMWare vCenter 5.6 to be an extremely frustrating process. The problem that on old ISOs the root password expired also does not help the situation. A possible solution is to wait when the VM first boot and then login with `root` and password `vmware`, you will then be asked to change the password which you can set to the same you used during the installation wizard.
 
-[[vcenter-login.png]
+[[vcenter-login.png]]
 
 ```
 
