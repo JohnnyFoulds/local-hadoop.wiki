@@ -88,9 +88,7 @@ It is quite limiting to use PowerCLI without vCenter, so to simplify the scripts
 [[images/vcenter-install.png]]
 
 > It's not DNS
-> 
 > There's no way it's DNS
->
 > It was DNS
 
 ### Watching Log Files
