@@ -84,6 +84,11 @@ It is quite limiting to use PowerCLI without vCenter, so to simplify the scripts
 - `VMware-VCSA-all-6.5.0-14020092.iso` was deployed to my lab environment.
 - It is also important to know that if your ESXi host is 6.5 you cannot use a later version such as `VMware-VCSA-all-6.7.0-14070457.iso`.
 
+If you use the Windows UI Installer the installation progress can be monitored by watching the log file:
+```
+tail -f /mnt/c/Users/[USER_NAME]/AppData/Local/Temp/vcsaUiInstaller/installer-[LOG_DATE_TIME].log
+```
+
 ## Video References
 - How to install and configure VMware vCenter Server Appliance 6.7 - https://www.youtube.com/watch?v=U-rilkWMkO4
 - Deploy and Configure a vCenter Server Appliance - https://www.youtube.com/watch?v=5pow0QMX1GI
@@ -92,7 +97,11 @@ It is quite limiting to use PowerCLI without vCenter, so to simplify the scripts
 
 ## Web References
 - How to clone VMs if VMware vCenter is unavailable - https://www.vmwareblog.org/clone-vms-vmware-vcenter-unavailable/
+- Verifying time synchronization across an ESX/ESXi host environment - https://kb.vmware.com/s/article/1003736
 - How to Deploy Virtual Machines in vSphere Using PowerCLI - https://www.businessnewsdaily.com/11038-use-powercli-vsphere-deployment.html
 - How to Install PowerCLI on Ubuntu Linux 18.04 LTS - https://www.altaro.com/vmware/install-powercli-ubuntu-linux-18-04-lts/
 - How to Deploy a VM using PowerCLI and customized settings using a PowerCLI CustomizationSpec - http://powershelldistrict.com/powercli-oscustomizationspec/
-
+- vSphere PowerCLI Reference: New-VM - https://pubs.vmware.com/vsphere-51/index.jsp?topic=%2Fcom.vmware.powercli.cmdletref.doc%2FNew-VM.html
+- How to Deploy Virtual Machines in vSphere Using PowerCLI - https://www.businessnewsdaily.com/11038-use-powercli-vsphere-deployment.html
+- Deploy VMware VMs with PowerCLI and MDT - https://4sysops.com/archives/deploy-vmware-vms-with-powercli-and-mdt/
+- VMware PowerCLI Blog - https://blogs.vmware.com/PowerCLI/2014/05/working-customization-specifications-powercli-part-1.html

@@ -12,7 +12,16 @@ sudo apt-get install open-vm-tools
 sudo apt-get install open-vm-tools-desktop
 ```
 
+## Copy & Paste
+By default Copy and Paste Options in VMRC is disabled, but it can be enabled by adding the Configuration Parameters below via `Select VM > Edit Settings > VM Options > Advanced > Edit Configuration`
+
+| isolation.tools.copy.disable  | FALSE |
+| isolation.tools.paste.disable | FALSE |
+
+The VM will have to be restarted for this settings to take effect.
+
 ## Web References
 - Lubuntu – installing VNC server - https://homecircuits.eu/blog/lubuntu-installing-vnc-server/
 - How to Install and Configure VNC on Ubuntu 18.04 - https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-vnc-on-ubuntu-18-04
 - VMware Remote Console 10.0.6 - https://my.vmware.com/web/vmware/details?productId=742&downloadGroup=VMRC1006
+- Enable the Copy and Paste in VMRC (Virtual Machine Remote Console) - http://virtualization24x7.blogspot.com/2016/08/enable-copy-and-paste-in-vmrc-virtual.html
