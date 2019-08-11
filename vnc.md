@@ -15,6 +15,8 @@ sudo apt-get install open-vm-tools-desktop
 ## Copy & Paste
 By default Copy and Paste Options in VMRC is disabled, but it can be enabled by adding the Configuration Parameters below via `Select VM > Edit Settings > VM Options > Advanced > Edit Configuration`
 
+| Key                           | Value |
+| ----------------------------- | ----- |
 | isolation.tools.copy.disable  | FALSE |
 | isolation.tools.paste.disable | FALSE |
 
