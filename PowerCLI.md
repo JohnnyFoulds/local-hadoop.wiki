@@ -85,7 +85,7 @@ It is quite limiting to use PowerCLI without vCenter, so to simplify the scripts
 - It is also important to know that if your ESXi host is 6.5 you cannot use a later version such as `VMware-VCSA-all-6.7.0-14070457.iso`.
 - The installation caused me a lot of frustration, part of it was the DNS name - to simply it just set `IP assignment` to DHCP in the wizard for the initial install.
 
-[[vcenter-install.png]]
+[[images/vcenter-install.png]]
 
 ### Watching Log Files
 If you use the Windows UI Installer the installation progress can be monitored by watching the log file:
@@ -101,7 +101,7 @@ tail -f /tmp/vcsaUiInstaller/installer-[LOG_ID].log
 ### Installation Frustration
 I found the deployment of VMWare vCenter 5.6 to be an extremely frustrating process. The problem that on old ISOs the root password expired also does not help the situation. A possible solution is to wait when the VM first boot and then login with `root` and password `vmware`, you will then be asked to change the password which you can set to the same you used during the installation wizard.
 
-[[vcenter-login.png]]
+[[images/vcenter-login.png]]
 
 ```
 
