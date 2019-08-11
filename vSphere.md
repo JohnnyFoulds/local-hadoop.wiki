@@ -65,3 +65,4 @@ The new datastore can be added in VMWare ESXi with `Storage > Datastores > New d
 - Docker Optimized for VMware vSphere - https://vmware.github.io/photon/
 - Docker Desktop - https://github.com/rogaha/docker-desktop
 - Deploying OpenShift Container Platform 3 on VMware vSphere - https://access.redhat.com/articles/2745171
+- VCSA 6.5: Failed to authentication with guest OS using supplied credentials - https://kb.vmware.com/s/article/51124
