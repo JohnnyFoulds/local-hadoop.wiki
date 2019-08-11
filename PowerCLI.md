@@ -80,7 +80,9 @@ function Create-VM([string]$vmName, [string]$datastore) {
 ## Installing VMWare vCenter
 It is quite limiting to use PowerCLI without vCenter, so to simplify the scripts used in this project the VMware vCenter Server Appliance was download and deployed with the help of the instructions found in the __Video References__ section.
 
-It should be noted that it is impossible to deploy an old version such as `VMware-VCSA-all-6.5.0-4602587.iso` because it contains an expired root password (https://kb.vmware.com/s/article/51124). For my deployment I used `VMware-VCSA-all-6.5.0-14020092.iso`. It is also important to know that if your ESXi host is 6.5 you cannot use a later version such as 6.7 (VMware-VCSA-all-6.7.0-14070457.iso).
+- It should be noted that it is impossible to deploy an old version such as `VMware-VCSA-all-6.5.0-4602587.iso` because it contains an expired root password (https://kb.vmware.com/s/article/51124). 
+- `VMware-VCSA-all-6.5.0-14020092.iso` was deployed to my lab environment.
+- It is also important to know that if your ESXi host is 6.5 you cannot use a later version such as 6.7 (`VMware-VCSA-all-6.7.0-14070457.iso`).
 
 ## Video References
 - How to install and configure VMware vCenter Server Appliance 6.7 - https://www.youtube.com/watch?v=U-rilkWMkO4
