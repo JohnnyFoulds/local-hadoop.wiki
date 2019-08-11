@@ -83,12 +83,14 @@ It is quite limiting to use PowerCLI without vCenter, so to simplify the scripts
 - It should be noted that it is impossible to deploy an old version such as `VMware-VCSA-all-6.5.0-4602587.iso` because it contains an expired root password -https://kb.vmware.com/s/article/51124. 
 - `VMware-VCSA-all-6.5.0-14020092.iso` was deployed to my lab environment.
 - It is also important to know that if your ESXi host is 6.5 you cannot use a later version such as `VMware-VCSA-all-6.7.0-14070457.iso`.
-- Remember to configure the IP and DNS name for vCenter on your router.
+- The installation caused me a lot of frustration, part of it was the DNS name - to simply it just set `IP assignment` to DHCP in the wizard for the initial install.
+
+[[vcenter-install.png]]
 
 ### Watching Log Files
 If you use the Windows UI Installer the installation progress can be monitored by watching the log file:
 ```
-tail -f /mnt/c/Users/[USER_NAME]/AppData/Local/Temp/vcsaUiInstaller/installer-[LOG_ID].log
+tail -f /mnt/c/Users/[USER_NAME]/AppData/Local/Temp/vcsaUiInstaller/installer-*.log
 ```
 
 On Linux this would be:
@@ -97,23 +99,11 @@ tail -f /tmp/vcsaUiInstaller/installer-[LOG_ID].log
 ```
 
 ### Installation Frustration
-I found the deployment of VMWare vCenter 5.6 to be an extremely frustrating process, the install also get stuck at 81%, watching the log file a number of the following errors appeared:
-```
-error: Request timed out after 30000 ms, url:  https://192.168.3.100:443/guestFile?id=6&token=
-```
+I found the deployment of VMWare vCenter 5.6 to be an extremely frustrating process. The problem that on old ISOs the root password expired also does not help the situation. A possible solution is to wait when the VM first boot and then login with `root` and password `vmware`, you will then be asked to change the password which you can set to the same you used during the installation wizard.
 
-This is what I ended up doing in the end:
-1. Mount the outdated `VMware-VCSA-all-6.5.0-4602587.iso` file.
-2. Run `\vcsa-ui-installer\win32\installer.exe`
-3. Enter all the settings required in the wizard and click `Finish`
-4. From the WSL: `tail -f /mnt/c/Users/vexed/AppData/Local/Temp/vcsaUiInstaller/installer*.log`
-5. Wait for the progress to reach about 75% and `Launce remote console` for the new VM in ESXi, after the VMWare splash image press `e`.
-in the boot menu find the line that starts with “linux” enter this “rw init=/bin/bash” at end of the line and press F10.
-let machine boot and you will see “root@~~~#”, after that type “passwd” press enter and type the new root password.
-then type “umount /” hit enter.
-type “reboot -f”
+[[vcenter-login.png]
 
-6. Launched the Management Console from VCSA (`F2` Customize system) and reset VCSA appliance root password with the same one given during installation wizard.
+```
 
 ## Video References
 - How to install and configure VMware vCenter Server Appliance 6.7 - https://www.youtube.com/watch?v=U-rilkWMkO4
