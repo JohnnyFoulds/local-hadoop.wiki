@@ -103,8 +103,6 @@ I found the deployment of VMWare vCenter 5.6 to be an extremely frustrating proc
 
 [[images/vcenter-login.png]]
 
-```
-
 ## Video References
 - How to install and configure VMware vCenter Server Appliance 6.7 - https://www.youtube.com/watch?v=U-rilkWMkO4
 - Deploy and Configure a vCenter Server Appliance - https://www.youtube.com/watch?v=5pow0QMX1GI
