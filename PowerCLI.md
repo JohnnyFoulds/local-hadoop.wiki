@@ -77,8 +77,9 @@ function Create-VM([string]$vmName, [string]$datastore) {
 }
 ```
 
-## Installing VMWare vCenter
-It is quite limiting to use PowerCLI without vCenter, so to simplify the scripts used in this project a VMware vCenter Server Appliance was [deployed](vCenter).
+## Reference Examples for vCenter
+The following examples cannot be executed against the ESXi host directly and requires [vCenter](vCenter) to be deployed.
+
 
 ## Web References
 - How to clone VMs if VMware vCenter is unavailable - https://www.vmwareblog.org/clone-vms-vmware-vcenter-unavailable/
@@ -87,6 +88,7 @@ It is quite limiting to use PowerCLI without vCenter, so to simplify the scripts
 - How to Install PowerCLI on Ubuntu Linux 18.04 LTS - https://www.altaro.com/vmware/install-powercli-ubuntu-linux-18-04-lts/
 - How to Deploy a VM using PowerCLI and customized settings using a PowerCLI CustomizationSpec - http://powershelldistrict.com/powercli-oscustomizationspec/
 - vSphere PowerCLI Reference: New-VM - https://pubs.vmware.com/vsphere-51/index.jsp?topic=%2Fcom.vmware.powercli.cmdletref.doc%2FNew-VM.html
+- Move a Virtual Machine to a Different Datastore Using VMware vSphere Storage vMotion -https://pubs.vmware.com/vsphere-51/index.jsp?topic=%2Fcom.vmware.powercli.ug.doc%2FGUID-4A17E665-C8E8-4C8C-9CFA-3F10585FB833.html
 - How to Deploy Virtual Machines in vSphere Using PowerCLI - https://www.businessnewsdaily.com/11038-use-powercli-vsphere-deployment.html
 - Deploy VMware VMs with PowerCLI and MDT - https://4sysops.com/archives/deploy-vmware-vms-with-powercli-and-mdt/
 - VMware PowerCLI Blog - https://blogs.vmware.com/PowerCLI/2014/05/working-customization-specifications-powercli-part-1.html
