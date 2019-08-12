@@ -1,5 +1,6 @@
 ## Index
 - [[vSphere]] - This page explains how the VMWare vSphere Hypervisor was installed on the physical hardware that is used to build the cluster in this project.
+- [[vCenter]] - VMWare vCenter was deployed so to enable all the PowerCLI functionality.
 - [[PowerCLI]] - PowerCLI allows you to interact with vSphere from the command line and automate common tasks.
 - [[vnc]] - The page shows a convenient way for interacting with Desktop Virtual Machines hosted on vSphere.
 
