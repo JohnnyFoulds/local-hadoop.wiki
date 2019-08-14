@@ -80,9 +80,9 @@ function Create-VM([string]$vmName, [string]$datastore) {
 ## Reference Examples for vCenter
 The following examples cannot be executed against the ESXi host directly and requires [vCenter](vCenter) to be deployed.
 
-### Crete a new Linux VM
+### Create a new Linux VM
 ```powershell
-function Create-LinuxVM([string]$vmName, [string]$datastore, [string]$dnsServer, [string]$domain, [string]$vmHost, [string]$isopath) {
+function Create-LinuxVM([string]$vmName, [string]$datastore, [string]$vmHost, [string]$isopath) {
     # create the new virtual machine
     $vm = New-VM -Server $server -Name $vmName -GuestId "centos7_64Guest" -Datastore $datastore -VMHost $vmHost -DiskGB 20 -MemoryGB 2 -CD
   
@@ -91,6 +91,13 @@ function Create-LinuxVM([string]$vmName, [string]$datastore, [string]$dnsServer,
 
     # start the virtual machine
     Start-VM -VM $vm
+}
+```
+
+### Move a VM to a different datastore
+```powershell
+function Change-VMDatastore([string]$vmName, [string]$datastore) {
+    Get-VM -Server $server -Name $vmName | Move-VM -Server $server -Datastore $datastore
 }
 ```
 
