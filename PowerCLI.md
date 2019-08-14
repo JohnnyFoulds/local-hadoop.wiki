@@ -94,6 +94,8 @@ function Create-LinuxVM([string]$vmName, [string]$datastore, [string]$vmHost, [s
 }
 ```
 
+> The GuestId can be looked up in in the SDK under [Enum - VirtualMachineGuestOsIdentifier](https://vdc-repo.vmware.com/vmwb-repository/dcr-public/da47f910-60ac-438b-8b9b-6122f4d14524/16b7274a-bf8b-4b4c-a05e-746f2aa93c8c/doc/vim.vm.GuestOsDescriptor.GuestOsIdentifier.html)
+
 ### Move a VM to a different datastore
 ```powershell
 function Change-VMDatastore([string]$vmName, [string]$datastore) {
@@ -101,7 +103,33 @@ function Change-VMDatastore([string]$vmName, [string]$datastore) {
 }
 ```
 
-> The GuestId can be looked up in in the SDK under [Enum - VirtualMachineGuestOsIdentifier](https://vdc-repo.vmware.com/vmwb-repository/dcr-public/da47f910-60ac-438b-8b9b-6122f4d14524/16b7274a-bf8b-4b4c-a05e-746f2aa93c8c/doc/vim.vm.GuestOsDescriptor.GuestOsIdentifier.html)
+### Clone VM
+```powershell
+function Clone-VM([string]$vmName, [string]$datastore, [string]$sourceVM, [string]$referenceSnapshot, [string]$vmHost) {
+    # get the source vm
+    $vmSource = Get-VM -Server $server -Name $sourceVM
+
+    # set up the creation paramaters
+    $cloneParams = @{
+        'Name' = $vmName
+        'Datastore' = $datastore 
+        'VM' = $vmSource 
+        'DiskStorageFormat' = 'thin'
+        'VMHost' = $vmHost
+    }
+
+    # add the reference snapshot and LinkedClone paramaters if a snapshot was specified
+    if ($referenceSnapshot -ne "") {
+        $snapshot = Get-Snapshot -VM $vmSource -Name $referenceSnapshot
+
+        $cloneParams.Add("LinkedClone", $null)
+        $cloneParams.Add("ReferenceSnapshot", $snapshot)
+    }
+    
+    # clone the vm
+    New-VM @cloneParams
+}
+```
 
 ## Web References
 - How to clone VMs if VMware vCenter is unavailable - https://www.vmwareblog.org/clone-vms-vmware-vcenter-unavailable/
