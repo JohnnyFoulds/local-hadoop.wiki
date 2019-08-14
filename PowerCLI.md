@@ -80,6 +80,21 @@ function Create-VM([string]$vmName, [string]$datastore) {
 ## Reference Examples for vCenter
 The following examples cannot be executed against the ESXi host directly and requires [vCenter](vCenter) to be deployed.
 
+### Crete a new Linux VM
+```powershell
+function Create-LinuxVM([string]$vmName, [string]$datastore, [string]$dnsServer, [string]$domain, [string]$vmHost, [string]$isopath) {
+    # create the new virtual machine
+    $vm = New-VM -Server $server -Name $vmName -GuestId "centos7_64Guest" -Datastore $datastore -VMHost $vmHost -DiskGB 20 -MemoryGB 2 -CD
+  
+    # mount the installation iso
+    Get-CDDrive -VM $vm | Set-CDDrive -IsoPath $isopath -StartConnected $true -Confirm:$false
+
+    # start the virtual machine
+    Start-VM -VM $vm
+}
+```
+
+> The GuestId can be looked up in in the SDK under [Enum - VirtualMachineGuestOsIdentifier](https://vdc-repo.vmware.com/vmwb-repository/dcr-public/da47f910-60ac-438b-8b9b-6122f4d14524/16b7274a-bf8b-4b4c-a05e-746f2aa93c8c/doc/vim.vm.GuestOsDescriptor.GuestOsIdentifier.html)
 
 ## Web References
 - How to clone VMs if VMware vCenter is unavailable - https://www.vmwareblog.org/clone-vms-vmware-vcenter-unavailable/
@@ -92,3 +107,4 @@ The following examples cannot be executed against the ESXi host directly and req
 - How to Deploy Virtual Machines in vSphere Using PowerCLI - https://www.businessnewsdaily.com/11038-use-powercli-vsphere-deployment.html
 - Deploy VMware VMs with PowerCLI and MDT - https://4sysops.com/archives/deploy-vmware-vms-with-powercli-and-mdt/
 - VMware PowerCLI Blog - https://blogs.vmware.com/PowerCLI/2014/05/working-customization-specifications-powercli-part-1.html
+- Guest operating system identifier -https://vdc-download.vmware.com/vmwb-repository/dcr-public/da47f910-60ac-438b-8b9b-6122f4d14524/16b7274a-bf8b-4b4c-a05e-746f2aa93c8c/doc/vim.vm.GuestOsDescriptor.GuestOsIdentifier.html
