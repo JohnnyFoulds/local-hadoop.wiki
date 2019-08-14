@@ -109,7 +109,7 @@ function Clone-VM([string]$vmName, [string]$datastore, [string]$sourceVM, [strin
     # get the source vm
     $vmSource = Get-VM -Server $server -Name $sourceVM
 
-    # set up the creation paramaters
+    # set up the creation parameters
     $cloneParams = @{
         'Name' = $vmName
         'Datastore' = $datastore 
@@ -118,7 +118,7 @@ function Clone-VM([string]$vmName, [string]$datastore, [string]$sourceVM, [strin
         'VMHost' = $vmHost
     }
 
-    # add the reference snapshot and LinkedClone paramaters if a snapshot was specified
+    # add the reference snapshot and LinkedClone parameters if a snapshot was specified
     if ($referenceSnapshot -ne "") {
         $snapshot = Get-Snapshot -VM $vmSource -Name $referenceSnapshot
 
