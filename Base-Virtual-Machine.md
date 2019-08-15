@@ -1,0 +1,1 @@
+This page describes how the base CentOS 7.6 Virtual Machine is created on which the cluster nodes will be based.
