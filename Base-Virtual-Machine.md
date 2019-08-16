@@ -22,7 +22,7 @@ Start-VM -VM $vm
 4. Click on `ROOT PASSWORD`, enter the password and click `Done`.
 5. Click on `USER CREATION`, create a user with full name `Administrator` and User name `admin`, choose a password for the user, then click `Done`.
 6. Wait for the installation to complete then click `Reboot`.
-7. Log in as the `root` user and enter `shutdown` to turn of the VM.
+7. Log in as the `root` user and enter `shutdown -h now` to turn of the VM.
 
 ## Create a snapshot
 ```powershell
