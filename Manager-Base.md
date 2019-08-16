@@ -28,3 +28,6 @@ Set-VM -VM $managerVM -NumCpu 4 -MemoryGB 8 -Confirm:$false
 # start the virtual machine
 Start-VM -VM $managerVM
 ```
+
+## Web References
+- SSH tip: Send commands remotely - https://www.cnet.com/news/ssh-tip-send-commands-remotely/
