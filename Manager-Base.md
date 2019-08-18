@@ -35,7 +35,7 @@ Start-VM -VM $managerVM
 3. Use the first command (`ip addr | grep ens`) again to get the ip address that can be used to SSH into the host.
 4. Using the IP Address execute the following command with the appropriate parameters to configure the manager node with the help of the [config scripts](https://github.com/JohnnyFoulds/local-hadoop/tree/master/scripts).
 
-```
+```bash
 ./config-manager.sh  -u root -p '[YOUR_PASSWORD]' -s 192.168.3.161 -i 192.168.3.200 -h "hadoop-manager.lan" -d 192.168.3.1 -g 192.168.3.1 -n 255.255.255.0
 ```
 
