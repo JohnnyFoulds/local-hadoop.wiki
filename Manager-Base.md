@@ -33,11 +33,11 @@ Start-VM -VM $managerVM
 1. Using the VM console log in as root and type `ip addr | grep ens` to get the name of the network adapter.
 2. Bring the interface up using this name, for example: `ifup ens192`
 3. Use the first command (`ip addr | grep ens`) again to get the ip address that can be used to SSH into the host.
+4. Using the IP Address execute the following command with the appropriate parameters to configure the manager node with the help of the [config scripts](https://github.com/JohnnyFoulds/local-hadoop/tree/master/scripts).
 
 ```
-
+./config-manager.sh  -u root -p '[YOUR_PASSWORD]' -s 192.168.3.161 -i 192.168.3.200 -h "hadoop-manager.lan" -d 192.168.3.1 -g 192.168.3.1 -n 255.255.255.0
 ```
-
 
 ## Web References
 - SSH tip: Send commands remotely - https://www.cnet.com/news/ssh-tip-send-commands-remotely/
@@ -47,3 +47,5 @@ Start-VM -VM $managerVM
 - Getopts - https://www.shellscript.sh/tips/getopts/
 - BASH command output to the variable - https://linuxhint.com/bash_command_output_variable/
 - Bash tips: Colors and formatting - https://misc.flogisoft.com/bash/tip_colors_and_formatting
+- How to use sed to find and replace text in files in Linux - https://www.cyberciti.biz/faq/how-to-use-sed-to-find-and-replace-text-in-files-in-linux-unix-shell/
+- How to Set or Change Hostname in CentOS 7 - https://www.tecmint.com/set-change-hostname-in-centos-7/
