@@ -41,3 +41,13 @@ Get-VM -Server $server -Name "Hadoop Worker Node 01" | Shutdown-VMGuest -Confirm
 Get-VM -Server $server -Name "Hadoop Worker Node 02" | Shutdown-VMGuest -Confirm:$false
 Get-VM -Server $server -Name "Hadoop Worker Node 03" | Shutdown-VMGuest -Confirm:$false
 ```
+
+## Configure new nodes
+Start each node one at a time, execute the configuration script below, then repeat for the remaining worker nodes.
+```powershell
+Get-VM -Server $server -Name "Hadoop Worker Node [NODE_ID]" | Start-VM
+```
+
+```bash
+./config-manager.sh  -u root -p '[YOUR_PASSWORD]' -s 192.168.3.200 -i 192.168.3.2[NODE_ID] -h "hadoop-worker[NODE_ID].lan" -d 192.168.3.1 -g 192.168.3.1 -n 255.255.255.0
+```
