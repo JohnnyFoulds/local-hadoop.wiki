@@ -18,6 +18,7 @@ chmod u+x cloudera-manager-installer.bin
 sudo ./cloudera-manager-installer.bin
 ```
 5. Read the Cloudera Manager README and `Next` though the prompts to complete the install.
+
 6. When the installer completed make note of the Cloudera Manager Admin Console URL and execute the following command to observe the start-up process.
 ```
 sudo tail -f /var/log/cloudera-scm-server/cloudera-scm-server.log
