@@ -202,6 +202,47 @@ PS C:\> hdfs dfs -cat /output/*
 
 Have a look on http://pshp111zatcwi:8088/cluster to see the execution.
 
+# Configuring the Cluster
+1. Shutdown Hadoop: `PS C:\> stop-all.cmd`
+2. Format the hdfs file system: `PS C:\> hdfs namenode -format`
+3. Create a tar file to move to the other nodes: `$ tar -zcvf data-analytics.tar.gz /d/data-analytics`
+4. Extract the archive on the nodes: `$ tar -xvzf /c/temp/data-analytics.tar.gz --directory /d`, `$ mv /d/d/data-analytics/ /d/data-analytics/`.
+5. Ensure that the `Pre-Installed Software` are deployed to the two worker nodes, and that the `Environment Variables` has been configured.
+6. In `core-site.xml` use `hdfs://pshp111zatcwi:9000` instead of `localhost`.
+7. In `yarn-site.xml` add the following popery:
+```xml
+	<property>
+		<name>yarn.resourcemanager.hostname</name>
+		<value>pshp111zatcwi</value>
+	</property>
+```
+8. Edit the `works` file and add the cluster nodes.
+```
+pshp112zatcwi
+pshp113zatcwi
+```
+
+## PSHP111ZATCWI
+```shell
+PS C:\> rm D:\data-analytics\hadoop-3.1.2\datanode\*
+PS C:\> hdfs namenode -format
+PS C:\> start-yarn.cmd
+PS C:\> start-dfs.cmd
+PS C:\> jps
+4416 Jps
+6752 NameNode
+11560 DataNode
+9276 NodeManager
+9484 ResourceManager
+```
+
+## PSHP112ZATCWI & PSHP113ZATCWI
+```
+PS C:\> rm D:\data-analytics\hadoop-3.1.2\datanode\*
+PS C:\> start-yarn.cmd
+PS C:\> start-dfs.cmd
+```
+
 # Web References
 - Install Hadoop 3.0.0 in Windows (Single Node) - https://kontext.tech/docs/DataAndBusinessIntelligence/p/install-hadoop-300-in-windows-single-node?year=2018&month=2&day=25
 - Hadoop Cluster Setup - https://hadoop.apache.org/docs/r3.0.3/hadoop-project-dist/hadoop-common/ClusterSetup.html
