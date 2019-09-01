@@ -50,7 +50,6 @@ On all the nodes add the following properties to Hadoop `yarn-site.xml` file.
 	<name>yarn.nodemanager.pmem-check-enabled</name>
 	<value>false</value>
 </property>
-
 <property>
 	<name>yarn.nodemanager.vmem-check-enabled</name>
 	<value>false</value>
