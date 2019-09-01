@@ -39,7 +39,7 @@ The following environment variables need to be configured:
 
 Add `%JAVA_HOME%\bin` and `%HADOOP_HOME%\bin` into Path environment variable.
 
-[[images/environment-variables.png]]
+[[images/environment-path.png]]
 
 # Stand Alone - Initial Test
 The steps below describes running Hadoop in stand alone mode on `PSHP111ZATCWI` as a POC to test the environment. The code was executed with **Git Bash**.
