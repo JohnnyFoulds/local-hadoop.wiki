@@ -31,6 +31,7 @@ spark.history.provider				org.apache.spark.deploy.history.FsHistoryProvider
 spark.history.fs.logDirectory		hdfs://pshp111zatcwi:9000/spark-logs
 spark.history.fs.update.interval	10s
 spark.history.ui.port				18080
+spark.yarn.archive					hdfs://pshp111zatcwi:9000/spark
 ```
 
 Create the log directory in HDFS:
@@ -43,7 +44,7 @@ On all the nodes add the following properties to Hadoop `yarn-site.xml` file.
 ```xml
 <property>
 	<name>yarn.scheduler.maximum-allocation-mb</name>
-	<value>1536</value>
+	<value>14336</value>
 </property>
 <property>
 	<name>yarn.nodemanager.pmem-check-enabled</name>
@@ -74,6 +75,21 @@ PS C:\> start-yarn
 starting yarn daemons
 PS C:\> start-dfs
 ```
+
+# Getting Zip in Git Bash
+1. Install https://github.com/bmatzelle/gow/wiki
+2. copy `C:\Program Files (x86)\Gow\bin\zip.exe & zip32z64.dll` to `C:\Program Files\Git\mingw64\bin`
+
+# Configure Spark JAR Location
+```shell
+$ cd $SPARK_HOME/jars/
+$ zip $SPARK_HOME/spark-jars.zip ./*
+```
+
+```shell
+PS C:\> hdfs dfs -mkdir /spark
+PS C:\> hdfs dfs -put %SPARK_HOME%\spark-jars.zip /spark
+```
  
 # Submit a Spark Application
 ```shell
@@ -85,3 +101,4 @@ PS C:\> spark-submit --deploy-mode cluster --class org.apache.spark.examples.Spa
 - Install Spark 2.2.1 in Windows - https://kontext.tech/docs/DataAndBusinessIntelligence/p/install-spark-221-in-windows
 - Apache Zeppelin on Spark Cluster Mode - https://zeppelin.apache.org/docs/0.7.0/install/spark_cluster_mode.html
 - Running Spark on YARN - https://spark.apache.org/docs/latest/running-on-yarn.html
+- Gow - The lightweight alternative to Cygwin  - https://github.com/bmatzelle/gow/wiki
