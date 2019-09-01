@@ -1,0 +1,1 @@
+Currently I have 3 powerful Microsoft Windows Server 2016 servers provisioned and have an urgent need to do some heavy data crunching. Ideally I should have had Linux machines instead with the same specs but corporate red-tape makes the process of getting new servers provisioned a lengthy process so this is an attempt to make best use of the resources I already have.
