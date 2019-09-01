@@ -12,16 +12,7 @@ Currently I have 3 Microsoft Windows Server 2016 servers provisioned and have an
 - Git for Windows - https://git-scm.com/download/win
 - Java 8 - https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
 
-# Setup environment variables
-The following environment variables need to be configured:
-- JAVA_HOME: pointing to the Java JDK installation folder.
-- HADOOP_HOME: pointing to Hadoop folder.
-
-[[images/environment-variables.png]]
-
-# Stand Alone - Initial Test
-The steps below describes running Hadoop in stand alone mode on `PSHP111ZATCWI` as a POC to test the environment. The code was executed with **Git Bash**.
-
+# Install Hadoop Binaries
 1. Create the directory where Hadoop will be installed to.
 ```console
 $ cd /d
@@ -39,11 +30,28 @@ $ cd /d/data-analytics/
 tar -xvzf hadoop-3.1.2.tar.gz
 ```
 
+# Setup environment variables
+The following environment variables need to be configured:
+- JAVA_HOME: pointing to the Java JDK installation folder.
+- HADOOP_HOME: pointing to Hadoop folder.
+
+[[images/environment-variables.png]]
+
+Add `%JAVA_HOME%\bin` and `%HADOOP_HOME%\bin` into Path environment variable.
+
+[[images/environment-variables.png]]
+
+# Stand Alone - Initial Test
+The steps below describes running Hadoop in stand alone mode on `PSHP111ZATCWI` as a POC to test the environment. The code was executed with **Git Bash**.
+
+
 ## Test MapReduce
 ```
 $ cd /d/data-analytics/hadoop-3.1.2
 $ mkdir input
 $ cp -r etc/hadoop/* input/
+
+$ bin/hadoop jar share/hadoop/mapreduce/hadoop-mapreduce-examples-3.1.2.jar grep input output 'dfs[a-z.]+'
 
 ```
 
