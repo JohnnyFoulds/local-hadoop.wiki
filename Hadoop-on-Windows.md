@@ -46,7 +46,7 @@ The following environment variables need to be configured:
 
 [[images/environment-variables.png]]
 
-Add `%JAVA_HOME%\bin` and `%HADOOP_HOME%\bin` into Path environment variable.
+Add `%JAVA_HOME%\bin`, `%HADOOP_HOME%\bin`, and `%HADOOP_HOME%\sbin` into Path environment variable.
 
 [[images/environment-path.png]]
 
@@ -154,6 +154,53 @@ The files below are located in `D:\data-analytics\hadoop-3.1.2\etc\hadoop`.
 	</property>
 </configuration>
 ```
+
+## Boot HDFS
+```shell
+PS C:\> hdfs namenode -format
+PS C:\> start-dfs.cmd
+PS C:\> start-yarn.cmd
+```
+
+Navigate to the following URLs to confirm that everything is running:
+- http://localhost:8088 - Hadoop All Applications
+- http://localhost:9870 - Name Node Information
+
+Test HDFS with the following commands:
+```
+PS C:\> hdfs dfs -mkdir /users
+PS C:\> hdfs dfs -mkdir /users/johnny
+
+PS C:\> jps
+6720 ResourceManager
+5508 NameNode
+6532 DataNode
+7332 NodeManager
+9064 Jps
+```
+
+## Running a Hadoop Job
+```shell
+PS C:\> hdfs dfs -mkdir /input
+PS C:\> hdfs dfs -put D:\data-analytics\hadoop-3.1.2\input\* /input
+PS C:\> hdfs dfs -ls /input
+
+PS C:\> hadoop jar $env:HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.1.2.jar grep /input /output 'dfs[a-z.]+'
+PS C:\> hdfs dfs -cat /output/*
+5       dfs.audit.logger
+3       dfs.server.namenode.
+3       dfs.logger
+2       dfs.sh
+2       dfs.audit.log.maxfilesize
+2       dfs.audit.log.maxbackupindex
+1       dfsadmin
+1       dfs.namenode.servicerpc
+1       dfs.namenode.rpc
+1       dfs.namenode.ec.policies.max.cellsize
+1       dfs.log
+```
+
+Have a look on http://pshp111zatcwi:8088/cluster to see the execution.
 
 # Web References
 - Install Hadoop 3.0.0 in Windows (Single Node) - https://kontext.tech/docs/DataAndBusinessIntelligence/p/install-hadoop-300-in-windows-single-node?year=2018&month=2&day=25
