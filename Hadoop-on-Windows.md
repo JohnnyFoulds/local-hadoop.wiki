@@ -26,8 +26,8 @@ $ cd /d/data-analytics/
 ```
 
 3. Extract the installation files
-```
-tar -xvzf hadoop-3.1.2.tar.gz
+``` console
+$ tar -xvzf hadoop-3.1.2.tar.gz
 ```
 
 # Path Hadoop
@@ -156,7 +156,7 @@ The files below are located in `D:\data-analytics\hadoop-3.1.2\etc\hadoop`.
 ```
 
 ## Boot HDFS
-```shell
+```console
 PS C:\> hdfs namenode -format
 PS C:\> start-dfs.cmd
 PS C:\> start-yarn.cmd
@@ -167,7 +167,7 @@ Navigate to the following URLs to confirm that everything is running:
 - http://localhost:9870 - Name Node Information
 
 Test HDFS with the following commands:
-```
+```console
 PS C:\> hdfs dfs -mkdir /users
 PS C:\> hdfs dfs -mkdir /users/johnny
 
@@ -180,7 +180,7 @@ PS C:\> jps
 ```
 
 ## Running a Hadoop Job
-```shell
+```console
 PS C:\> hdfs dfs -mkdir /input
 PS C:\> hdfs dfs -put D:\data-analytics\hadoop-3.1.2\input\* /input
 PS C:\> hdfs dfs -ls /input
