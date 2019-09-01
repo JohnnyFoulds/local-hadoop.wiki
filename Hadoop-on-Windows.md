@@ -1,1 +1,17 @@
-Currently I have 3 powerful Microsoft Windows Server 2016 servers provisioned and have an urgent need to do some heavy data crunching. Ideally I should have had Linux machines instead with the same specs but corporate red-tape makes the process of getting new servers provisioned a lengthy process so this is an attempt to make best use of the resources I already have.
+Currently I have 3 Microsoft Windows Server 2016 servers provisioned and have an urgent need to do some heavy data crunching. Ideally I should have had Linux machines instead with the same specs but corporate red-tape makes the process of getting new servers provisioned a lengthy process so this is an attempt to make best use of the resources I already have.
+
+# Available Servers
+|Server Name  |IP         |CPU|Memory|Data Drive|
+|-------------|-----------|---|------|----------|
+|PSHP111ZATCWI|10.121.5.19| 4 | 16 GB|   249 GB |
+|PSHP112ZATCWI|10.121.5.20| 4 | 16 GB|   249 GB |
+|PSHP113ZATCWI|10.121.5.15| 4 | 16 GB|   249 GB |
+
+# Web References
+- Hadoop Cluster Setup - https://hadoop.apache.org/docs/r3.0.3/hadoop-project-dist/hadoop-common/ClusterSetup.html
+- How to Install and Set Up a 3-Node Hadoop Cluster - https://www.linode.com/docs/databases/hadoop/how-to-install-and-set-up-hadoop-cluster/
+- Installing Hadoop 3.1.0 multi-node cluster on Ubuntu 16.04 Step by Step - https://towardsdatascience.com/installing-hadoop-3-1-0-multi-node-cluster-on-ubuntu-16-04-step-by-step-8d1954b31505
+- Setup a 3-node Hadoop-Spark-Hive cluster from scratch using Docker - https://medium.com/@aditya.pal/setup-a-3-node-hadoop-spark-hive-cluster-from-scratch-using-docker-332dae6b98d0
+- How to Install Hadoop on Windows - https://exitcondition.com/install-hadoop-windows/
+- Apache Hive 3.0.0 Installation on Windows 10 Step by Step Guide - https://kontext.tech/docs/DataAndBusinessIntelligence/p/apache-hive-300-installation-on-windows-10-step-by-step-guide
+- Install Zeppelin 0.7.3 in Windows - https://kontext.tech/docs/DataAndBusinessIntelligence/p/install-zeppelin-073-in-windows
