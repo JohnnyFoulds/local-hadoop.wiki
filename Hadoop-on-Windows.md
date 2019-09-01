@@ -12,15 +12,43 @@ Currently I have 3 Microsoft Windows Server 2016 servers provisioned and have an
 - Git for Windows - https://git-scm.com/download/win
 - Java 8 - https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
 
-# Stand Alone Initial Test
-The steps below describes running Hadoop in stand alone mode on `PSHP111ZATCWI` as a POC to test the environment. The code was executed with ***Git Bash**.
+# Setup environment variables
+The following environment variables need to be configured:
+- JAVA_HOME: pointing to the Java JDK installation folder.
+- HADOOP_HOME: pointing to Hadoop folder.
 
+[[images/environment-variables.png]]
+
+# Stand Alone - Initial Test
+The steps below describes running Hadoop in stand alone mode on `PSHP111ZATCWI` as a POC to test the environment. The code was executed with **Git Bash**.
+
+1. Create the directory where Hadoop will be installed to.
 ```console
 $ cd /d
-$ mkdir DataAnalytics
+$ mkdir data-analytics
+```
+
+2. Download the latest binary (3.1.2) from http://hadoop.apache.org/releases.html
+```console
+$ cp /c/Temp/hadoop-3.1.2.tar.gz /d/data-analytics/
+$ cd /d/data-analytics/
+```
+
+3. Extract the installation files
+```
+tar -xvzf hadoop-3.1.2.tar.gz
+```
+
+## Test MapReduce
+```
+$ cd /d/data-analytics/hadoop-3.1.2
+$ mkdir input
+$ cp -r etc/hadoop/* input/
+
 ```
 
 # Web References
+- Install Hadoop 3.0.0 in Windows (Single Node) - https://kontext.tech/docs/DataAndBusinessIntelligence/p/install-hadoop-300-in-windows-single-node?year=2018&month=2&day=25
 - Hadoop Cluster Setup - https://hadoop.apache.org/docs/r3.0.3/hadoop-project-dist/hadoop-common/ClusterSetup.html
 - How to Install and Set Up a 3-Node Hadoop Cluster - https://www.linode.com/docs/databases/hadoop/how-to-install-and-set-up-hadoop-cluster/
 - Installing Hadoop 3.1.0 multi-node cluster on Ubuntu 16.04 Step by Step - https://towardsdatascience.com/installing-hadoop-3-1-0-multi-node-cluster-on-ubuntu-16-04-step-by-step-8d1954b31505
