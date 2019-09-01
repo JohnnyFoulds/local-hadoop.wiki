@@ -12,6 +12,14 @@ Currently I have 3 Microsoft Windows Server 2016 servers provisioned and have an
 - Git for Windows - https://git-scm.com/download/win
 - Java 8 - https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
 
+# Stand Alone Initial Test
+The steps below describes running Hadoop in stand alone mode on `PSHP111ZATCWI` as a POC to test the environment. The code was executed with ***Git Bash**.
+
+```console
+$ cd /d
+$ mkdir DataAnalytics
+```
+
 # Web References
 - Hadoop Cluster Setup - https://hadoop.apache.org/docs/r3.0.3/hadoop-project-dist/hadoop-common/ClusterSetup.html
 - How to Install and Set Up a 3-Node Hadoop Cluster - https://www.linode.com/docs/databases/hadoop/how-to-install-and-set-up-hadoop-cluster/
@@ -20,3 +28,6 @@ Currently I have 3 Microsoft Windows Server 2016 servers provisioned and have an
 - How to Install Hadoop on Windows - https://exitcondition.com/install-hadoop-windows/
 - Apache Hive 3.0.0 Installation on Windows 10 Step by Step Guide - https://kontext.tech/docs/DataAndBusinessIntelligence/p/apache-hive-300-installation-on-windows-10-step-by-step-guide
 - Install Zeppelin 0.7.3 in Windows - https://kontext.tech/docs/DataAndBusinessIntelligence/p/install-zeppelin-073-in-windows
+
+# Courses
+- The Building Blocks of Hadoop - HDFS, MapReduce, and YARN - https://app.pluralsight.com/library/courses/building-blocks-hadoop-hdfs-mapreduce-yarn/
