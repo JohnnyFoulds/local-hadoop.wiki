@@ -7,6 +7,11 @@ Currently I have 3 Microsoft Windows Server 2016 servers provisioned and have an
 |PSHP112ZATCWI|10.121.5.20| 4 | 16 GB|   249 GB |
 |PSHP113ZATCWI|10.121.5.15| 4 | 16 GB|   249 GB |
 
+# Pre-Installed Software
+- Notepad++ - https://notepad-plus-plus.org/download/v7.7.1.html
+- Git for Windows - https://git-scm.com/download/win
+- Java 8 - https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
+
 # Web References
 - Hadoop Cluster Setup - https://hadoop.apache.org/docs/r3.0.3/hadoop-project-dist/hadoop-common/ClusterSetup.html
 - How to Install and Set Up a 3-Node Hadoop Cluster - https://www.linode.com/docs/databases/hadoop/how-to-install-and-set-up-hadoop-cluster/
