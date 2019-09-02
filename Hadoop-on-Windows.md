@@ -30,7 +30,7 @@ $ cd /d/data-analytics/
 $ tar -xvzf hadoop-3.1.2.tar.gz
 ```
 
-# Path Hadoop
+# Patch Hadoop
 1. Download - https://github.com/s911415/apache-hadoop-3.1.0-winutils/raw/master/bin/winutils.exe
 2. Download - https://github.com/s911415/apache-hadoop-3.1.0-winutils/raw/master/bin/hadoop.dll
 2. Copy to the `bin` directory.
