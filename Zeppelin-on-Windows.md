@@ -28,16 +28,16 @@ $ nano $SPARK_HOME/conf/spark-defaults.conf
 Use the following settings:
 ```
 spark.master						yarn
-spark.driver.memory					512m
-spark.yarn.am.memory				512m
-spark.executor.memory				512m
-spark.eventLog.enabled				true
-spark.eventLog.dir					hdfs://pshp111zatcwi:9000/spark-logs
-spark.history.provider				org.apache.spark.deploy.history.FsHistoryProvider
-spark.history.fs.logDirectory		hdfs://pshp111zatcwi:9000/spark-logs
-spark.history.fs.update.interval	10s
-spark.history.ui.port				18080
-spark.yarn.archive					hdfs://pshp111zatcwi:9000/spark
+#spark.driver.memory					512m
+#spark.yarn.am.memory				512m
+#spark.executor.memory				512m
+#spark.eventLog.enabled				true
+#spark.eventLog.dir					hdfs://pshp111zatcwi:9000/spark-logs
+#spark.history.provider				org.apache.spark.deploy.history.FsHistoryProvider
+#spark.history.fs.logDirectory		hdfs://pshp111zatcwi:9000/spark-logs
+#spark.history.fs.update.interval	10s
+#spark.history.ui.port				18080
+spark.yarn.archive					hdfs://pshp111zatcwi:9000/spark/spark-libs.jar
 ```
 
 Create the log directory in HDFS:
@@ -81,19 +81,15 @@ starting yarn daemons
 PS C:\> start-dfs
 ```
 
-# Getting Zip in Git Bash
-1. Install https://github.com/bmatzelle/gow/wiki
-2. copy `C:\Program Files (x86)\Gow\bin\zip.exe & zip32z64.dll` to `C:\Program Files\Git\mingw64\bin`
-
 # Configure Spark JAR Location
 ```shell
-$ cd $SPARK_HOME/jars/
-$ zip $SPARK_HOME/spark-jars.zip ./*
+$ cd /c/temp/
+$ jar cv0f spark-libs.jar -C $SPARK_HOME/jars/ .
 ```
 
 ```shell
 PS C:\> hdfs dfs -mkdir /spark
-PS C:\> hdfs dfs -put %SPARK_HOME%\spark-jars.zip /spark
+PS C:\> hdfs dfs -put c:\temp\spark-libs.jar /spark
 ```
  
 # Submit a Spark Application
@@ -107,3 +103,4 @@ PS C:\> spark-submit --deploy-mode cluster --class org.apache.spark.examples.Spa
 - Apache Zeppelin on Spark Cluster Mode - https://zeppelin.apache.org/docs/0.7.0/install/spark_cluster_mode.html
 - Running Spark on YARN - https://spark.apache.org/docs/latest/running-on-yarn.html
 - Gow - The lightweight alternative to Cygwin  - https://github.com/bmatzelle/gow/wiki
+- Property spark.yarn.jars - how to deal with it? - https://stackoverflow.com/questions/41112801/property-spark-yarn-jars-how-to-deal-with-it
