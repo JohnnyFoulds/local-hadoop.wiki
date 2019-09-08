@@ -1,8 +1,8 @@
-# Install Spark Binaries
+# Install Spark
 1. Download the binaries from: https://www.apache.org/dyn/closer.lua/spark/spark-2.4.3/spark-2.4.3-bin-hadoop2.7.tgz
 2. Extract the files in the `/d/data-analytics` directory: `$ tar -xvf /c/temp/spark-2.4.3-bin-hadoop2.7.tgz`
 
-# Setup environment variables
+## Setup environment variables
 Add the following environment variables:
 
 |Variables      |Value                                      |
@@ -18,7 +18,7 @@ PS C:\> mv $env:HADOOP_HOME\share\hadoop\hdfs\lib\netty-all-4.0.52.Final.jar $en
 PS C:\> cp $env:SPARK_HOME\jars\netty-all-4.1.17.Final.jar $env:HADOOP_HOME\share\hadoop\hdfs\lib\
 ```
 
-# Configure Spark
+## Configure Spark
 ```shell
 $ cp $SPARK_HOME/conf/spark-defaults.conf.template $SPARK_HOME/conf/spark-defaults.conf
 $ nano $SPARK_HOME/conf/spark-defaults.conf
@@ -44,7 +44,7 @@ Create the log directory in HDFS:
 PS C:\> hdfs dfs -mkdir /spark-logs
 ```
 
-# Configure YARN 
+## Configure YARN 
 On all the nodes add the following properties to Hadoop `yarn-site.xml` file.
 ```xml
 <property>
@@ -80,7 +80,7 @@ starting yarn daemons
 PS C:\> start-dfs
 ```
 
-# Configure Spark JAR Location
+## Configure Spark JAR Location
 ```shell
 $ cd /c/temp/
 $ jar cv0f spark-libs-2.4.3.jar -C $SPARK_HOME/jars/ .
@@ -91,10 +91,44 @@ PS C:\> hdfs dfs -mkdir /spark
 PS C:\> hdfs dfs -put c:\temp\spark-libs-2.4.3.jar /spark
 ```
  
-# Submit a Spark Application
+## Submit a Spark Application
 ```shell
 PS C:\> spark-submit --deploy-mode cluster --class org.apache.spark.examples.SparkPi %SPARK_HOME%/examples/jars/spark-examples_2.11-2.4.3.jar 10
 ```
+
+# Install Zeppelin
+
+## Install Binaries
+```console
+$ cd /d/data-analytics
+$ wget http://apache.is.co.za/zeppelin/zeppelin-0.8.1/zeppelin-0.8.1-bin-all.tgz
+$ tar xvzf zeppelin-0.8.1-bin-all.tgz
+
+$ echo "zeppelin-0.8.1-bin-all" > zeppelin-0.8.1-bin-all/_version.txt
+$ mv zeppelin-0.8.1-bin-all zeppelin
+```
+
+## Setup environment variables
+Add the following environment variables:
+
+|Variables    |Value                     |
+|-------------|--------------------------|
+|ZEPPELIN_HOME|D:\data-analytics\zeppelin|
+
+Add `%ZEPPELIN_HOME%\bin` to Path environment variable.
+
+## Run zeppelin
+Please note that `common.cmd` has a mistake on `line 77`, a `)` should be used instead of a `}`.
+
+```
+PS C:\> zeppelin.cmd
+```
+
+After Zeppelin has started successfully, go to http://localhost:8080 with your web browser.
+
+Click on Interpreter (top of the page), and edit the Spark section:
+- master == yarn-client
+- Save
 
 # Connect Docker Zeppelin to Cluster
 >**WARNING**
@@ -133,3 +167,4 @@ docker run -p 8080:8080 --rm \
 - Spark Interpreter - https://zeppelin.apache.org/docs/0.5.5-incubating/interpreter/spark.html
 - Apache Zeppelin installation on Windows 10 - https://hernandezpaul.wordpress.com/2016/11/14/apache-zeppelin-installation-on-windows-10/
 - Install Zeppelin 0.8.1 - https://zeppelin.apache.org/docs/latest/quickstart/install.html
+- Install Hadoop CLI - https://docs.splunk.com/Documentation/HadoopConnect/1.2.5/DeployHadoopConnect/HadoopCLI
