@@ -50,6 +50,11 @@ Add `%JAVA_HOME%\bin`, `%HADOOP_HOME%\bin`, and `%HADOOP_HOME%\sbin` into Path e
 
 [[images/environment-path.png]]
 
+If you are using hadoop-3.1.1:
+```console
+PS C:\> cp $env:HADOOP_HOME\share\hadoop\yarn\timelineservice\hadoop-yarn-server-timelineservice-* $env:HADOOP_HOME\share\hadoop\yarn\
+```
+
 # Verify the Setup
 ```console
 PS C:\> hadoop -version
@@ -254,6 +259,7 @@ PS C:\> start-dfs.cmd
 - Apache Hive 3.0.0 Installation on Windows 10 Step by Step Guide - Installing and Running Hadoop and Spark on Windows - https://kontext.tech/docs/DataAndBusinessIntelligence/p/apache-hive-300-installation-on-windows-10-step-by-step-guide
 - Install Zeppelin 0.7.3 in Windows - https://kontext.tech/docs/DataAndBusinessIntelligence/p/install-zeppelin-073-in-windows
 - WindowsProblems - https://cwiki.apache.org/confluence/display/HADOOP2/WindowsProblems
+- Spark 2.3 java.lang.NoSuchMethodError - https://stackoverflow.com/questions/50388919/spark-2-3-java-lang-nosuchmethoderror-io-netty-buffer-pooledbytebufallocator-me
 
 # Courses
 - The Building Blocks of Hadoop - HDFS, MapReduce, and YARN - https://app.pluralsight.com/library/courses/building-blocks-hadoop-hdfs-mapreduce-yarn/

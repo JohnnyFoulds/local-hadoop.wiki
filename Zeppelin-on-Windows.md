@@ -13,6 +13,12 @@ Add the following environment variables:
 
 Add `%SPARK_HOME%\bin` to Path environment variable.
 
+If you are using hadoop-3.1.0 & spark-2.3.2-bin-hadoop2.7:
+``` console
+PS C:\> mv $env:HADOOP_HOME\share\hadoop\hdfs\lib\netty-all-4.0.52.Final.jar $env:HADOOP_HOME\share\hadoop\hdfs\lib\netty-all-4.0.52.Final.jar.old
+PS C:\> cp $env:SPARK_HOME\jars\netty-all-4.1.17.Final.jar $env:HADOOP_HOME\share\hadoop\hdfs\lib\
+```
+
 # Configure Spark
 ```shell
 $ cp $SPARK_HOME/conf/spark-defaults.conf.template $SPARK_HOME/conf/spark-defaults.conf
