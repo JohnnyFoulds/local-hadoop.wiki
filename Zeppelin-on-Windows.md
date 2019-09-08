@@ -13,7 +13,6 @@ Add the following environment variables:
 
 Add `%SPARK_HOME%\bin` to Path environment variable.
 
-If you are using hadoop-3.1.0 & spark-2.3.2-bin-hadoop2.7:
 ``` console
 PS C:\> mv $env:HADOOP_HOME\share\hadoop\hdfs\lib\netty-all-4.0.52.Final.jar $env:HADOOP_HOME\share\hadoop\hdfs\lib\netty-all-4.0.52.Final.jar.old
 PS C:\> cp $env:SPARK_HOME\jars\netty-all-4.1.17.Final.jar $env:HADOOP_HOME\share\hadoop\hdfs\lib\
@@ -37,7 +36,7 @@ spark.master						yarn
 #spark.history.fs.logDirectory		hdfs://pshp111zatcwi:9000/spark-logs
 #spark.history.fs.update.interval	10s
 #spark.history.ui.port				18080
-spark.yarn.archive					hdfs://pshp111zatcwi:9000/spark/spark-libs.jar
+spark.yarn.archive					hdfs://pshp111zatcwi:9000/spark/spark-libs-2.4.3.jar
 ```
 
 Create the log directory in HDFS:
@@ -84,18 +83,39 @@ PS C:\> start-dfs
 # Configure Spark JAR Location
 ```shell
 $ cd /c/temp/
-$ jar cv0f spark-libs.jar -C $SPARK_HOME/jars/ .
+$ jar cv0f spark-libs-2.4.3.jar -C $SPARK_HOME/jars/ .
 ```
 
 ```shell
 PS C:\> hdfs dfs -mkdir /spark
-PS C:\> hdfs dfs -put c:\temp\spark-libs.jar /spark
+PS C:\> hdfs dfs -put c:\temp\spark-libs-2.4.3.jar /spark
 ```
  
 # Submit a Spark Application
 ```shell
 PS C:\> spark-submit --deploy-mode cluster --class org.apache.spark.examples.SparkPi %SPARK_HOME%/examples/jars/spark-examples_2.11-2.4.3.jar 10
 ```
+
+# Connect Docker Zeppelin to Cluster
+1. Copy `/hadoop/etc/hadoop` to a `/conf/hadoop` folder that will be used in Zeppelin
+2. Copy the `/spark` folder or use the link to it.
+2. Run the image with the appropriate settings:
+```console
+docker run -p 8080:8080 --rm \
+-v ~/logs:/logs \
+-v ~/code/local-hadoop/notebook:/notebook \
+-v ~/code/local-hadoop/data:/data \
+-v ~/code/local-hadoop/lib/hadoop:/usr/lib/hadoop \
+-v ~/code/local-hadoop/lib/spark:/usr/lib/spark \
+-e ZEPPELIN_LOG_DIR='/logs' \
+-e ZEPPELIN_NOTEBOOK_DIR='/notebook' \
+-e HADOOP_CONF_DIR='/usr/lib/hadoop' \
+-e SPARK_HOME='/usr/lib/spark' \
+--name zeppelin apache/zeppelin:0.8.1
+```
+3. Click on Interpreter (top of the page), and edit the Spark section:
+- master == yarn-client
+- Save
  
 #Web References
 - Install, Configure, and Run Spark on Top of a Hadoop YARN Cluster - https://www.linode.com/docs/databases/hadoop/install-configure-run-spark-on-top-of-hadoop-yarn-cluster/
@@ -104,3 +124,5 @@ PS C:\> spark-submit --deploy-mode cluster --class org.apache.spark.examples.Spa
 - Running Spark on YARN - https://spark.apache.org/docs/latest/running-on-yarn.html
 - Gow - The lightweight alternative to Cygwin  - https://github.com/bmatzelle/gow/wiki
 - Property spark.yarn.jars - how to deal with it? - https://stackoverflow.com/questions/41112801/property-spark-yarn-jars-how-to-deal-with-it
+- Use with remote Spark cluster and Yarn - https://datascientists.info/index.php/2016/09/29/apache-zeppelin-use-remote-spark-cluster-yarn/
+- Spark Interpreter - https://zeppelin.apache.org/docs/0.5.5-incubating/interpreter/spark.html
