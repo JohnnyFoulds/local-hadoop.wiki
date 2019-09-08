@@ -98,6 +98,7 @@ PS C:\> spark-submit --deploy-mode cluster --class org.apache.spark.examples.Spa
 
 # Connect Docker Zeppelin to Cluster
 >**WARNING**
+>
 >The steps below does not currently work but I would like to mess around with it again in the future so I am leaving it here as reference.
 
 1. Copy `/hadoop/etc/hadoop` to a `/conf/hadoop` folder that will be used in Zeppelin
@@ -121,7 +122,7 @@ docker run -p 8080:8080 --rm \
 - master == yarn-client
 - Save
  
-#Web References
+# Web References
 - Install, Configure, and Run Spark on Top of a Hadoop YARN Cluster - https://www.linode.com/docs/databases/hadoop/install-configure-run-spark-on-top-of-hadoop-yarn-cluster/
 - Install Spark 2.2.1 in Windows - https://kontext.tech/docs/DataAndBusinessIntelligence/p/install-spark-221-in-windows
 - Apache Zeppelin on Spark Cluster Mode - https://zeppelin.apache.org/docs/0.7.0/install/spark_cluster_mode.html
