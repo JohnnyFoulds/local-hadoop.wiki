@@ -97,6 +97,9 @@ PS C:\> spark-submit --deploy-mode cluster --class org.apache.spark.examples.Spa
 ```
 
 # Connect Docker Zeppelin to Cluster
+>**WARNING**
+>The steps below does not currently work but I would like to mess around with it again in the future so I am leaving it here as reference.
+
 1. Copy `/hadoop/etc/hadoop` to a `/conf/hadoop` folder that will be used in Zeppelin
 2. Copy the `/spark` folder or use the link to it.
 2. Run the image with the appropriate settings:
@@ -106,11 +109,12 @@ docker run -p 8080:8080 --rm \
 -v ~/code/local-hadoop/notebook:/notebook \
 -v ~/code/local-hadoop/data:/data \
 -v ~/code/local-hadoop/lib/hadoop:/usr/lib/hadoop \
--v ~/code/local-hadoop/lib/spark:/usr/lib/spark \
+-v ~/code/local-hadoop/lib/archive:/usr/lib/archive \
 -e ZEPPELIN_LOG_DIR='/logs' \
 -e ZEPPELIN_NOTEBOOK_DIR='/notebook' \
 -e HADOOP_CONF_DIR='/usr/lib/hadoop' \
 -e SPARK_HOME='/usr/lib/spark' \
+-e HADOOP_USER_NAME='fouldsjo' \
 --name zeppelin apache/zeppelin:0.8.1
 ```
 3. Click on Interpreter (top of the page), and edit the Spark section:
@@ -126,3 +130,5 @@ docker run -p 8080:8080 --rm \
 - Property spark.yarn.jars - how to deal with it? - https://stackoverflow.com/questions/41112801/property-spark-yarn-jars-how-to-deal-with-it
 - Use with remote Spark cluster and Yarn - https://datascientists.info/index.php/2016/09/29/apache-zeppelin-use-remote-spark-cluster-yarn/
 - Spark Interpreter - https://zeppelin.apache.org/docs/0.5.5-incubating/interpreter/spark.html
+- Apache Zeppelin installation on Windows 10 - https://hernandezpaul.wordpress.com/2016/11/14/apache-zeppelin-installation-on-windows-10/
+- Install Zeppelin 0.8.1 - https://zeppelin.apache.org/docs/latest/quickstart/install.html
