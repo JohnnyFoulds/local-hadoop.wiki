@@ -167,4 +167,3 @@ docker run -p 8080:8080 --rm \
 - Spark Interpreter - https://zeppelin.apache.org/docs/0.5.5-incubating/interpreter/spark.html
 - Apache Zeppelin installation on Windows 10 - https://hernandezpaul.wordpress.com/2016/11/14/apache-zeppelin-installation-on-windows-10/
 - Install Zeppelin 0.8.1 - https://zeppelin.apache.org/docs/latest/quickstart/install.html
-- Install Hadoop CLI - https://docs.splunk.com/Documentation/HadoopConnect/1.2.5/DeployHadoopConnect/HadoopCLI
