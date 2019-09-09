@@ -1,4 +1,4 @@
-# Running A Hadoop Cluster on Windows
+## Running A Hadoop Cluster on Windows
 This might seem like a silly idea but I found it very useful to be able to spin up a Hadoop cluster on existing Windows Servers, and because it all runs in the JVM you can use it for whatever you need to urgently do and then very cleanly remove it again.
 - [Create the Cluster](Hadoop-on-Windows)
 - [Deploy Apache Spark and Zeppelin](Zeppelin-on-Windows)
