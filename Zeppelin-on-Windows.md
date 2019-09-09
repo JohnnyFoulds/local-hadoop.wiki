@@ -117,7 +117,20 @@ Add the following environment variables:
 
 Add `%ZEPPELIN_HOME%\bin` to Path environment variable.
 
-## Run zeppelin
+## Fix commons-lang3
+```
+PS C:\> cd D:\data-analytics\zeppelin\interpreter\spark
+PS D:\data-analytics\zeppelin\interpreter\spark> cp .\spark-interpreter-0.8.1.jar .\spark-interpreter-0.8.1.jar.orig
+PS D:\data-analytics\zeppelin\interpreter\spark> mv .\spark-interpreter-0.8.1.jar .\spark-interpreter-0.8.1.zip
+```
+
+Delete all `org/apache/commons/lang3` in `zeppelin/interpreter/spark/spark-interpreter-0.8.1.zip`.
+
+```
+PS D:\data-analytics\zeppelin\interpreter\spark> mv .\spark-interpreter-0.8.1.zip .\spark-interpreter-0.8.1.jar
+```
+
+## Run Zeppelin
 Please note that `common.cmd` has a mistake on `line 77`, a `)` should be used instead of a `}`.
 
 ```
@@ -167,3 +180,4 @@ docker run -p 8080:8080 --rm \
 - Spark Interpreter - https://zeppelin.apache.org/docs/0.5.5-incubating/interpreter/spark.html
 - Apache Zeppelin installation on Windows 10 - https://hernandezpaul.wordpress.com/2016/11/14/apache-zeppelin-installation-on-windows-10/
 - Install Zeppelin 0.8.1 - https://zeppelin.apache.org/docs/latest/quickstart/install.html
+- spark 2.1 uses a more recent commons-lang3 - https://issues.apache.org/jira/browse/ZEPPELIN-1977

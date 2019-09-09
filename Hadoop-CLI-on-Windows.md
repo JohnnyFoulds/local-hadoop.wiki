@@ -65,5 +65,11 @@ PS C:\> hdfs dfs -put C:\Temp\IISLogs\W3SVC1291934293\u_ex190620.log /
 PS C:\> hdfs dfs -ls /
 ```
 
+# Simple Test From Apache Zeppelin
+```scala
+val logFile = sc.textFile("hdfs://pshp111zatcwi:9000/u_ex190620.log")
+z.show(logFile.toDF)
+```
+
 # Web References
 - Install Hadoop CLI - https://docs.splunk.com/Documentation/HadoopConnect/1.2.5/DeployHadoopConnect/HadoopCLI
