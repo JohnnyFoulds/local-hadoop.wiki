@@ -90,6 +90,32 @@ $ jar cv0f spark-libs-2.4.3.jar -C $SPARK_HOME/jars/ .
 PS C:\> hdfs dfs -mkdir /spark
 PS C:\> hdfs dfs -put c:\temp\spark-libs-2.4.3.jar /spark
 ```
+
+# Patch Hadoop
+With the current versions being used, when the sample code below is executed to load a CSV file in `spark-shell`:
+```scala
+val logPath = "hdfs://pshp111zatcwi:9000/u_ex190620.log"
+
+val logTextData = sc.textFile(logPath)
+    .filter(line=> !line.startsWith("#"))
+    
+val logData = spark.read
+    .option("delimiter", " ")
+    .csv(logTextData.toDS)
+    
+logData.count
+```
+
+The result will be this exception:
+```
+java.io.InvalidClassException: org.apache.commons.lang3.time.FastDateParser; local class incompatible: stream classdesc serialVersionUID = 3, local class serialVersionUID = 2
+```
+
+As the error indicates this is because of a version mismatch of specifically of `$HADOOP_HOME/hadoop/share/hadoop/common/lib/commons-lang3-3.4.jar` and the version that spark uses in `$SPARK_HOME/jars/commons-lang3-3.5.jar`.
+```shell
+PS C:\> mv $env:HADOOP_HOME\share\hadoop\common\lib\commons-lang3-3.4.jar $env:HADOOP_HOME\share\hadoop\common\lib\commons-lang3-3.4.jar.orig
+PS C:\> cp $env:SPARK_HOME\jars\commons-lang3-3.5.jar $env:HADOOP_HOME\share\hadoop\common\lib\
+```
  
 ## Submit a Spark Application
 ```shell
