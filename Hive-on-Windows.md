@@ -58,6 +58,7 @@ PS C:\> hdfs dfs -chmod g+w   /user/hive/warehouse
 # Initialize metastore
 Derby is used since the purpose of the environment is to be a temporary completely self-contained solution:
 ```console
+$ cd d:\data-analytics
 $ schematool -dbType derby -initSchema
 ```
 
