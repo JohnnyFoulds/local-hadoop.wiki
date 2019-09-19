@@ -3,6 +3,7 @@ This might seem like a silly idea but I found it very useful to be able to spin 
 - [Create the Cluster](Hadoop-on-Windows)
 - [Deploy Apache Spark and Zeppelin](Zeppelin-on-Windows)
 - [Use the CLI from your development machine](Hadoop-CLI-on-Windows)
+- [Deploy Apache Hive](Hive-on-Windows)
 
 
 ## Web References
