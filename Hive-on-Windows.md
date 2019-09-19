@@ -120,7 +120,7 @@ http://pshp111zatcwi:8088/cluster
 
 # Web References
 - Apache Hive 3.0.0 Installation on Windows 10 Step by Step Guide - Installing and Running Hadoop and Spark on Windows - https://kontext.tech/docs/DataAndBusinessIntelligence/p/apache-hive-300-installation-on-windows-10-step-by-step-guide
-- Setup Hive on Hadoop YARN Cluster - /bin/hive-config.sh
+- Setup Hive on Hadoop YARN Cluster - https://sysadmins.co.za/setup-hive-on-hadoop-yarn-cluster/
 - Failed to initialize schema for HiveServer2 in Apache Hive 3.0.0 on Cygwin (Windows 10) - https://stackoverflow.com/questions/52719538/failed-to-initialize-schema-for-hiveserver2-in-apache-hive-3-0-0-on-cygwin-wind
 - Cannot connect to hive using beeline, user root cannot impersonate anonymous - https://stackoverflow.com/questions/43180305/cannot-connect-to-hive-using-beeline-user-root-cannot-impersonate-anonymous
 - Configuring the JDBC Interpreter for Apache Drill and Apache Hive - https://mapr.com/docs/61/Zeppelin/ConfigureJDBCInterpreter.html#concept_b5l_xdk_qbb__section_a5z_d2k_qbb
