@@ -45,6 +45,29 @@ export HIVE_HOME='/cygdrive/d/data-analytics/hive'
 export PATH=$PATH:$HIVE_HOME/bin
 export HADOOP_CLASSPATH=$HADOOP_CLASSPATH:$HIVE_HOME/lib/*.jar
 ```
+## Create /hive/conf/hive-site.xml
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration>
+	<property>
+		<name>hive.metastore.event.db.notification.api.auth</name>
+		<value>false</value>
+		<description>
+			Should metastore do authorization against database notification related APIs such as get_next_notification.
+			If set to true, then only the superusers in proxy settings have the permission
+		</description>
+	</property>
+	<property>
+		<name>hive.server2.enable.doAs</name>
+		<value>false</value>
+		<description>
+			Setting this property to true will have HiveServer2 execute
+			Hive operations as the user making the calls to it.
+		</description>
+	</property>	
+</configuration>
+```
 
 # Setup Hive HDFS folders
 ```console
@@ -62,8 +85,41 @@ $ cd d:\data-analytics
 $ schematool -dbType derby -initSchema
 ```
 
+# Start HiveServer2 service
+```console
+$ cd d:\data-analytics
+$ $HIVE_HOME/bin/hive --service hiveserver2 start
+```
+
+# Start the CLI
+```console
+$ cd d:\data-analytics
+$ $HIVE_HOME/bin/beeline -u jdbc:hive2://pshp111zatcwi:10000
+```
+
+This does work, but if you are too impatient after starting the service it will appear that the server is not running.
+
+# Test script
+```
+create database if not exists test_db;
+
+use test_db;
+create table test_table (id bigint not null, value varchar(100));
+show tables;
+```
+
+You can browse HDFS to confirm the table was created:
+http://pshp111zatcwi:9870/explorer.html#/user/hive/warehouse/test_db.db/test_table
+
+```
+insert into test_table (id,value) values (1,'ABC'),(2,'DEF');
+```
+
+This will start a MapReduce job that can be viewed at:
+http://pshp111zatcwi:8088/cluster
 
 # Web References
 - Apache Hive 3.0.0 Installation on Windows 10 Step by Step Guide - Installing and Running Hadoop and Spark on Windows - https://kontext.tech/docs/DataAndBusinessIntelligence/p/apache-hive-300-installation-on-windows-10-step-by-step-guide
 - Setup Hive on Hadoop YARN Cluster - /bin/hive-config.sh
 - https://stackoverflow.com/questions/52719538/failed-to-initialize-schema-for-hiveserver2-in-apache-hive-3-0-0-on-cygwin-wind
+- https://stackoverflow.com/questions/43180305/cannot-connect-to-hive-using-beeline-user-root-cannot-impersonate-anonymous
