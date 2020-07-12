@@ -87,7 +87,7 @@ PS D:\data-analytics\hadoop-3.1.2> cat .\output\*
 1       dfs.log
 ```
 # Pseudo-distributed Mode
-The steps below describes running Hadoop in Pseudo-distributed Mode on `PSHP111ZATCWI` as a POC to test the environment before moving on to the remaining nodes in the cluster.
+The steps below describes running Hadoop in Pseudo-distributed Mode on `PSHP111` as a POC to test the environment before moving on to the remaining nodes in the cluster.
 
 ```console
 PS C:\> mkdir D:\data-analytics\hadoop-3.1.2\namenode
@@ -205,7 +205,7 @@ PS C:\> hdfs dfs -cat /output/*
 1       dfs.log
 ```
 
-Have a look on http://pshp111zatcwi:8088/cluster to see the execution.
+Have a look on http://pshp111:8088/cluster to see the execution.
 
 # Configuring the Cluster
 1. Shutdown Hadoop: `PS C:\> stop-all.cmd`
@@ -213,21 +213,21 @@ Have a look on http://pshp111zatcwi:8088/cluster to see the execution.
 3. Create a tar file to move to the other nodes: `$ tar -zcvf data-analytics.tar.gz /d/data-analytics`
 4. Extract the archive on the nodes: `$ tar -xvzf /c/temp/data-analytics.tar.gz --directory /d`, `$ mv /d/d/data-analytics/ /d/data-analytics/`.
 5. Ensure that the `Pre-Installed Software` are deployed to the two worker nodes, and that the `Environment Variables` has been configured.
-6. In `core-site.xml` use `hdfs://pshp111zatcwi:9000` instead of `localhost`.
+6. In `core-site.xml` use `hdfs://pshp111:9000` instead of `localhost`.
 7. In `yarn-site.xml` add the following popery:
 ```xml
 	<property>
 		<name>yarn.resourcemanager.hostname</name>
-		<value>pshp111zatcwi</value>
+		<value>pshp111</value>
 	</property>
 ```
 8. Edit the `works` file and add the cluster nodes.
 ```
-pshp112zatcwi
-pshp113zatcwi
+pshp112
+pshp113
 ```
 
-## PSHP111ZATCWI
+## PSHP111
 ```shell
 PS C:\> rm D:\data-analytics\hadoop-3.1.2\datanode\*
 PS C:\> hdfs namenode -format
@@ -241,7 +241,7 @@ PS C:\> jps
 9484 ResourceManager
 ```
 
-## PSHP112ZATCWI & PSHP113ZATCWI
+## PSHP112 & PSHP113
 ```
 PS C:\> rm D:\data-analytics\hadoop-3.1.2\datanode\*
 PS C:\> start-yarn.cmd
