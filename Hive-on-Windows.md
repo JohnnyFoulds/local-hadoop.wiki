@@ -94,7 +94,7 @@ $ $HIVE_HOME/bin/hive --service hiveserver2 start
 # Start the CLI
 ```console
 $ cd d:\data-analytics
-$ $HIVE_HOME/bin/beeline -u jdbc:hive2://pshp111zatcwi:10000
+$ $HIVE_HOME/bin/beeline -u jdbc:hive2://pshp111:10000
 ```
 
 This does work, but if you are too impatient after starting the service it will appear that the server is not running.
@@ -109,14 +109,14 @@ show tables;
 ```
 
 You can browse HDFS to confirm the table was created:
-http://pshp111zatcwi:9870/explorer.html#/user/hive/warehouse/test_db.db/test_table
+http://pshp111:9870/explorer.html#/user/hive/warehouse/test_db.db/test_table
 
 ```
 insert into test_table (id,value) values (1,'ABC'),(2,'DEF');
 ```
 
 This will start a MapReduce job that can be viewed at:
-http://pshp111zatcwi:8088/cluster
+http://pshp111:8088/cluster
 
 # Web References
 - Apache Hive 3.0.0 Installation on Windows 10 Step by Step Guide - Installing and Running Hadoop and Spark on Windows - https://kontext.tech/docs/DataAndBusinessIntelligence/p/apache-hive-300-installation-on-windows-10-step-by-step-guide
