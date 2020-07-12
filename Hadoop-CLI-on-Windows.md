@@ -46,7 +46,7 @@ java version "1.8.0_211"
 Java(TM) SE Runtime Environment (build 1.8.0_211-b12)
 Java HotSpot(TM) 64-Bit Server VM (build 25.211-b12, mixed mode)
 
-PS C:\> hadoop fs -ls hdfs://pshp111zatcwi:9000/
+PS C:\> hadoop fs -ls hdfs://pshp111:9000/
 ```
 
 # Configure fs.defaultFS
@@ -55,7 +55,7 @@ Edit `hadoop/etc/hadoop/core-site.xml` and add the following property to fix it 
 ```xml
 <property>
 	<name>fs.defaultFS</name>
-	<value>hdfs://pshp111zatcwi:9000</value>
+	<value>hdfs://pshp111:9000</value>
 </property>
 ```
 
@@ -67,7 +67,7 @@ PS C:\> hdfs dfs -ls /
 
 # Simple Test From Apache Zeppelin
 ```scala
-val logFile = sc.textFile("hdfs://pshp111zatcwi:9000/u_ex190620.log")
+val logFile = sc.textFile("hdfs://pshp111:9000/u_ex190620.log")
 z.show(logFile.toDF)
 ```
 
