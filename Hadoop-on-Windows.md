@@ -3,9 +3,9 @@ Currently I have 3 Microsoft Windows Server 2016 servers provisioned and have an
 # Available Servers
 |Server Name  |IP         |CPU|Memory|Data Drive|
 |-------------|-----------|---|------|----------|
-|PSHP111ZATCWI|10.121.5.19| 4 | 16 GB|   249 GB |
-|PSHP112ZATCWI|10.121.5.20| 4 | 16 GB|   249 GB |
-|PSHP113ZATCWI|10.121.5.15| 4 | 16 GB|   249 GB |
+|ASHP111ZATCWI|10.121.5.19| 4 | 16 GB|   249 GB |
+|ASHP112ZATCWI|10.121.5.20| 4 | 16 GB|   249 GB |
+|ASHP113ZATCWI|10.121.5.15| 4 | 16 GB|   249 GB |
 
 # Pre-Installed Software
 - Notepad++ - https://notepad-plus-plus.org/download/v7.7.1.html
