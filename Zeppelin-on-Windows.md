@@ -31,12 +31,12 @@ spark.master						yarn
 #spark.yarn.am.memory				512m
 #spark.executor.memory				512m
 #spark.eventLog.enabled				true
-#spark.eventLog.dir					hdfs://pshp111zatcwi:9000/spark-logs
+#spark.eventLog.dir					hdfs://pshp111:9000/spark-logs
 #spark.history.provider				org.apache.spark.deploy.history.FsHistoryProvider
-#spark.history.fs.logDirectory		hdfs://pshp111zatcwi:9000/spark-logs
+#spark.history.fs.logDirectory		hdfs://pshp111:9000/spark-logs
 #spark.history.fs.update.interval	10s
 #spark.history.ui.port				18080
-spark.yarn.archive					hdfs://pshp111zatcwi:9000/spark/spark-libs-2.4.3.jar
+spark.yarn.archive					hdfs://pshp111:9000/spark/spark-libs-2.4.3.jar
 ```
 
 Create the log directory in HDFS:
@@ -94,7 +94,7 @@ PS C:\> hdfs dfs -put c:\temp\spark-libs-2.4.3.jar /spark
 # Patch Hadoop
 With the current versions being used, when the sample code below is executed to load a CSV file in `spark-shell`:
 ```scala
-val logPath = "hdfs://pshp111zatcwi:9000/u_ex190620.log"
+val logPath = "hdfs://pshp111:9000/u_ex190620.log"
 
 val logTextData = sc.textFile(logPath)
     .filter(line=> !line.startsWith("#"))
